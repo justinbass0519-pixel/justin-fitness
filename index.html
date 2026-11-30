@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17251f">
+<title>TRAINING CLUB</title>
+<style>
+:root{--bg:#f4f5f1;--green:#17251f;--accent:#a8cbb4;--card:#fff;--muted:#778078}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--green)}
+header{background:var(--green);color:white;padding:27px 20px 30px;border-radius:0 0 25px 25px}
+header small{color:#b9d2c1;letter-spacing:2px;font-weight:bold}
+header h1{font-size:29px;margin:9px 0 5px;letter-spacing:1px}
+header p{color:#d0ddd4;font-size:13px}
+main{max-width:680px;margin:auto;padding:18px 15px 45px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 19px}
+.stat{background:white;border-radius:13px;padding:14px 8px;text-align:center}
+.stat strong{display:block;font-size:23px}
+.stat span{font-size:11px;color:var(--muted)}
+h2{font-size:19px;margin:22px 0 12px}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.day{background:white;border:1px solid #e4e8e3;padding:12px 5px;border-radius:12px;color:var(--green);font-weight:bold}
+.day.active{background:var(--green);color:white}
+.day small{display:block;font-size:10px;margin-top:5px;opacity:.75}
+.panel{background:white;border-radius:16px;padding:17px;margin-top:15px}
+.panel h2{margin:0 0 5px}
+.muted{color:var(--muted);font-size:12px}
+.exercise{border-top:1px solid #edf0ec;padding:16px 0}
+.exercise:first-of-type{margin-top:12px}
+.exercise h3{font-size:15px;margin:0 0 5px}
+.exercise p{font-size:12px;color:var(--muted);margin:0 0 11px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input{width:76px;padding:10px;border:1px solid #dce2dc;border-radius:9px;font-size:14px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:bold}
+.primary{background:var(--green);color:white}
+.secondary{background:#eaf0eb;color:var(--green)}
+.done{background:#d9ebde;color:#245b38}
+button:disabled{opacity:.5}
+.timer{text-align:center;background:var(--green);color:white;border-radius:17px;padding:20px;margin-top:15px}
+.timer strong{font-size:42px;display:block;margin:10px}
+.timer p{font-size:12px;color:#c5d7cb}
+.timer button{margin:4px}
+.progress{height:7px;background:#e7ebe6;border-radius:8px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#70a581;width:0%;transition:.2s}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<small>YOUR PERSONAL FITNESS PROGRAM</small>
+<h1>TRAINING CLUB</h1>
+<p>BUILD MUSCLE · BUILD CONSISTENCY · GET STRONGER</p>
+</header>
+<main>
+<div class="stats">
+<div class="stat"><strong id="completed">0</strong><span>Workouts completed</span></div>
+<div class="stat"><strong>3</strong><span>Days per week</span></div>
+<div class="stat"><strong>45</strong><span>Minutes max</span></div>
+</div>
+
+<h2>Your weekly training</h2>
+<div class="days" id="days">
+<button class="day active" onclick="selectDay(0)">DAY 1<small>Full Body</small></button>
+<button class="day" onclick="selectDay(1)">DAY 2<small>Lower + Upper</small></button>
+<button class="day" onclick="selectDay(2)">DAY 3<small>Full Body</small></button>
+</div>
+
+<section class="panel">
+<h2 id="workoutTitle">Full Body Strength & Core</h2>
+<p class="muted" id="workoutInfo">Tuesday · 40–45 minutes · Strength + Core</p>
+<div class="progress"><div id="progressBar"></div></div>
+<p class="muted" id="progressText">0 sets completed</p>
+<div id="exercises"></div>
+</section>
+
+<section class="panel">
+<h2>Core interval timer</h2>
+<p class="muted">20 seconds work · 10 seconds rest · 2 rounds</p>
+<div class="timer">
+<p id="coreLabel">READY WHEN YOU ARE</p>
+<strong id="coreClock">00:20</strong>
+<button class="secondary" onclick="startCore()">Start core</button>
+<button class="secondary" onclick="resetCore()">Reset</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Workout notes</h2>
+<textarea id="notes" placeholder="How did today's workout feel? What weights did you use?" style="width:100%;height:90px;border:1px solid #dce2dc;border-radius:10px;padding:12px;font:14px Arial" oninput="saveNotes()"></textarea>
+<div class="actions">
+<button class="primary" onclick="finishWorkout()">Complete workout ✓</button>
+<button class="secondary" onclick="resetWorkout()">Reset workout</button>
+</div>
+</section>
+<footer>YOUR TRAINING. YOUR PROGRESS. YOUR PACE.</footer>
+</main>
+
+<script>
+const plans=[
+{
+title:"Full Body Strength & Core",
+info:"Tuesday · Strength + Core + Cardio",
+items:[
+["Dumbbell Goblet Squat",3,10,60],
+["Dumbbell Chest Press",3,10,60],
+["Seated Cable Row",3,10,40],
+["Dumbbell Romanian Deadlift",3,10,40],
+["Dumbbell Lateral Raises",2,12,40]
+]
+},
+{
+title:"Lower Body, Back & Arms",
+info:"Thursday · Strength + Core + Cardio",
+items:[
+["Dumbbell Reverse Lunge",3,10,60],
+["Hip Thrust",3,12,60],
+["Lat Pulldown",3,10,40],
+["Dumbbell Hammer Curl",2,12,40],
+["Cable Tricep Pushdown",2,12,40]
+]
+},
+{
+title:"Full Body Strength & Conditioning",
+info:"Saturday · Strength + Core + Cardio",
+items:[
+["Dumbbell Step Up",3,10,60],
+["Seated Dumbbell Shoulder Press",3,10,60],
+["Dumbbell Bent Over Row",3,10,40],
+["Dumbbell Sumo Squat",3,12,40],
+["Glute Bridge",2,15,40]
+]
+}
+];
+
+let day=0,done={},weights={},timerInterval=null,seconds=0;
+let coreInterval=null,coreStep=0,coreTime=20;
+const key="trainingClubData";
+let data=JSON.parse(localStorage.getItem(key)||'{"completed":0,"done":{},"weights":{},"notes":{}}');
+done=data.done;weights=data.weights;
+
+function save(){
+data.done=done;data.weights=weights;
+localStorage.setItem(key,JSON.stringify(data));
+}
+function selectDay(n){
+day=n;
+document.querySelectorAll(".day").forEach((b,i)=>b.classList.toggle("active",i===n));
+document.getElementById("workoutTitle").textContent=plans[n].title;
+document.getElementById("workoutInfo").textContent=plans[n].info;
+document.getElementById("notes").value=data.notes[n]||"";
+render();
+}
+function render(){
+const list=document.getElementById("exercises");
+list.innerHTML="";
+let total=0,finished=0;
+plans[day].items.forEach((item,i)=>{
+const [name,sets,reps,rest]=item;
+let html=`<div class="exercise"><h3>${name}</h3>
+<p>${sets} sets × ${reps} reps · ${rest} sec rest</p>`;
+for(let s=0;s<sets;s++){
+total++;
+let id=day+"-"+i+"-"+s;
+let isDone=!!done[id];
+if(isDone)finished++;
+html+=`<div class="controls" style="margin:8px 0">
+<span style="font-size:12px;min-width:43px">Set ${s+1}</span>
+<input type="number" min="0" placeholder="Weight" value="${weights[id]||""}" onchange="setWeight('${id}',this.value)">
+<span class="muted">lbs</span>
+<button class="${isDone?'done':'secondary'}" onclick="toggleSet('${id}')">${isDone?'✓ Done':'Complete'}</button>
+</div>`;
+}
+html+=`<button class="primary" style="margin-top:8px" onclick="startRest(${rest})">Start ${rest}s rest</button></div>`;
+list.innerHTML+=html;
+});
+document.getElementById("progressBar").style.width=(finished/total*100)+"%";
+document.getElementById("progressText").textContent=finished+" of "+total+" sets completed";
+document.getElementById("completed").textContent=data.completed||0;
+}
+function setWeight(id,value){weights[id]=value;save()}
+function toggleSet(id){done[id]=!done[id];save();render()}
+function startRest(n){
+clearInterval(timerInterval);seconds=n;showTimer();
+timerInterval=setInterval(()=>{
+seconds--;showTimer();
+if(seconds<=0){clearInterval(timerInterval);timerInterval=null;
+document.getElementById("restLabel").textContent="REST COMPLETE!"; 
+}
+},1000);
+}
+function showTimer(){
+let el=document.getElementById("restTimer");
+if(!el){
+el=document.createElement("div");el.id="restTimer";el.className="timer";
+document.querySelector(".panel").appendChild(el);
+}
+el.innerHTML=`<p id="restLabel">REST PERIOD</p><strong>${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}</strong><button class="secondary" onclick="pauseRest()">Pause</button><button class="secondary" onclick="clearRest()">Stop</button>`;
+}
+function pauseRest(){clearInterval(timerInterval);timerInterval=null}
+function clearRest(){clearInterval(timerInterval);timerInterval=null;document.getElementById("restTimer")?.remove()}
+function startCore(){
+if(coreInterval)return;
+coreInterval=setInterval(()=>{
+coreTime--;
+if(coreTime<=0){
+coreStep++;
+if(coreStep>=18){resetCore();document.getElementById("coreLabel").textContent="CORE COMPLETE!";return}
+coreTime=coreStep%2===0?20:10;
+}
+document.getElementById("coreClock").textContent="00:"+String(coreTime).padStart(2,"0");
+document.getElementById("coreLabel").textContent=coreStep%2===0?"WORK":"REST";
+},1000);
+}
+function resetCore(){
+clearInterval(coreInterval);coreInterval=null;coreStep=0;coreTime=20;
+document.getElementById("coreClock").textContent="00:20";
+document.getElementById("coreLabel").textContent="READY WHEN YOU ARE";
+}
+function saveNotes(){
+data.notes[day]=document.getElementById("notes").value;
+localStorage.setItem(key,JSON.stringify(data));
+}
+function finishWorkout(){
+let total=plans[day].items.reduce((a,x)=>a+x[1],0);
+let count=0;
+plans[day].items.forEach((x,i)=>{for(let s=0;s<x[1];s++)if(done[day+"-"+i+"-"+s])count++});
+if(count<total&&!confirm("You still have unfinished sets. Complete the workout anyway?"))return;
+data.completed=(data.completed||0)+1;
+plans[day].items.forEach((x,i)=>{for(let s=0;s<x[1];s++)delete done[day+"-"+i+"-"+s]});
+save();render();alert("Workout complete! Great work!");
+}
+function resetWorkout(){
+if(!confirm("Reset all sets for this workout?"))return;
+plans[day].items.forEach((x,i)=>{for(let s=0;s<x[1];s++)delete done[day+"-"+i+"-"+s]});
+save();render();
+}
+render();
+</script>
+</body>
+</html>
