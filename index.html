@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#17251f">
 <title>TRAINING CLUB</title>
 <style>
-:root{--bg:#f4f5f1;--green:#17251f;--accent:#a8cbb4;--muted:#778078}
+:root{--bg:#f4f5f1;--green:#17251f;--accent:#a8cbb4;--card:#fff;--muted:#778078}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--green)}
 header{background:var(--green);color:white;padding:27px 20px 30px;border-radius:0 0 25px 25px}
@@ -15,24 +15,29 @@ header small{color:#b9d2c1;letter-spacing:2px;font-weight:bold}
 header h1{font-size:29px;margin:9px 0 5px;letter-spacing:1px}
 header p{color:#d0ddd4;font-size:13px}
 main{max-width:680px;margin:auto;padding:18px 15px 45px}
-.panel{background:white;border-radius:16px;padding:17px;margin-top:15px}
-.panel h2{font-size:19px;margin:0 0 8px}
-.muted{color:var(--muted);font-size:12px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:19px}
 .stat{background:white;border-radius:13px;padding:14px 8px;text-align:center}
 .stat strong{display:block;font-size:23px}
 .stat span{font-size:11px;color:var(--muted)}
+h2{font-size:19px;margin:22px 0 12px}
+.panel{background:white;border-radius:16px;padding:17px;margin-top:15px}
+.panel h2{margin:0 0 8px}
+.muted{color:var(--muted);font-size:12px}
 .days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .day{background:white;border:1px solid #e4e8e3;padding:12px 5px;border-radius:12px;color:var(--green);font-weight:bold}
 .day.active{background:var(--green);color:white}
-.day small{display:block;font-size:10px;margin-top:5px}
+.day small{display:block;font-size:10px;margin-top:5px;opacity:.75}
 .exercise{border-top:1px solid #edf0ec;padding:16px 0}
+.exercise:first-of-type{margin-top:12px}
 .exercise h3{font-size:15px;margin:0 0 5px}
 .exercise p{font-size:12px;color:var(--muted);margin:0 0 11px}
+.exercise-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}
+.exercise-tools select{flex:1;min-width:190px;padding:10px;border:1px solid #dce2dc;border-radius:9px;background:white;color:var(--green);font-size:13px}
+.demo-link{font-size:12px;color:#286345;font-weight:bold;text-decoration:none}
+.demo-link:hover{text-decoration:underline}
+.core-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-input,textarea{padding:10px;border:1px solid #dce2dc;border-radius:9px;font-size:14px}
-input{width:100%;margin:5px 0}
-.weight{width:76px;margin:0}
+input{width:76px;padding:10px;border:1px solid #dce2dc;border-radius:9px;font-size:14px}
 button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:bold}
 .primary{background:var(--green);color:white}
 .secondary{background:#eaf0eb;color:var(--green)}
@@ -40,25 +45,27 @@ button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:
 button:disabled{opacity:.5}
 .progress{height:8px;background:#e7ebe6;border-radius:8px;overflow:hidden;margin:12px 0}
 .progress div{height:100%;background:#70a581;width:0%;transition:.2s}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1}
 .dashboard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .dashboard-item{background:#f4f5f1;border-radius:12px;padding:13px}
 .dashboard-item strong{font-size:24px;display:block}
 .dashboard-item span{font-size:11px;color:var(--muted)}
-.history-item,.record-item{padding:11px 0;border-bottom:1px solid #edf0ec;font-size:13px}
-.record-item{display:flex;justify-content:space-between;gap:10px}
+.history-item{padding:12px 0;border-bottom:1px solid #edf0ec;font-size:13px}
+.history-item:last-child{border:0}
+.record-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #edf0ec;font-size:13px}
+.record-item:last-child{border:0}
 .timer{text-align:center;background:var(--green);color:white;border-radius:17px;padding:20px;margin-top:15px}
 .timer strong{font-size:42px;display:block;margin:10px}
 .timer p{font-size:12px;color:#c5d7cb}
 .timer button{margin:4px}
-textarea{width:100%;height:90px;font:14px Arial}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.actions button{flex:1}
-.auth-wrap{max-width:420px;margin:25px auto}
-.auth-wrap input{width:100%;margin:7px 0}
-.auth-wrap button{width:100%;margin-top:8px}
-.status{font-size:12px;margin-top:10px;min-height:18px}
+textarea{width:100%;height:90px;border:1px solid #dce2dc;border-radius:10px;padding:12px;font:14px Arial}
+.auth-panel{background:white;border-radius:16px;padding:17px;margin:15px 0}
+.auth-fields{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.auth-fields input{flex:1;min-width:170px;width:auto}
+.auth-status{font-size:12px;color:var(--muted);margin-top:9px;min-height:16px}
+.auth-actions{display:flex;gap:8px;flex-wrap:wrap}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
-#app{display:none}
 </style>
 </head>
 <body>
@@ -68,24 +75,21 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 <p>BUILD MUSCLE · BUILD CONSISTENCY · GET STRONGER</p>
 </header>
 
-<section id="auth" class="auth-wrap panel">
-<h2>Welcome to Training Club</h2>
-<p class="muted">Sign in to access your workouts and sync your progress across devices.</p>
-<input id="email" type="email" placeholder="Email address" autocomplete="email">
-<input id="password" type="password" placeholder="Password" autocomplete="current-password">
-<button class="primary" onclick="signIn()">Log in</button>
-<button class="secondary" onclick="signUp()">Create account</button>
-<p id="authMessage" class="status"></p>
-</section>
-
-<div id="app">
 <main>
-<div class="panel">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-<div><strong id="userEmail"></strong><p class="muted" id="syncStatus">Connecting...</p></div>
-<button class="secondary" onclick="signOut()">Log out</button>
+<section class="auth-panel">
+<h2 style="margin:0 0 6px">Sync your workouts</h2>
+<p class="muted">Create an account or log in to keep your weights, sets, notes, and workout history synced across devices.</p>
+<div class="auth-fields">
+<input id="authEmail" type="email" autocomplete="email" placeholder="Email address">
+<input id="authPassword" type="password" autocomplete="current-password" placeholder="Password">
 </div>
+<div class="auth-actions">
+<button class="primary" id="signUpButton" onclick="signUp()">Create account</button>
+<button class="secondary" id="loginButton" onclick="logIn()">Log in</button>
+<button class="secondary" id="logoutButton" onclick="logOut()" hidden>Log out</button>
 </div>
+<p class="auth-status" id="authStatus">Not connected yet. Log in or create your account to enable cloud sync.</p>
+</section>
 
 <div class="stats">
 <div class="stat"><strong id="completed">0</strong><span>Workouts completed</span></div>
@@ -133,12 +137,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 
 <section class="panel">
 <h2>Core interval timer</h2>
-<p class="muted">20 seconds work · 10 seconds rest · 2 rounds</p>
+<p class="muted">4 minutes total · 3 sets · 20 sec work / 10 sec rest · 30 sec between sets</p>
 <div class="timer">
 <p id="coreLabel">READY WHEN YOU ARE</p>
-<strong id="coreClock">00:20</strong>
-<button class="secondary" onclick="startCore()">Start core</button>
+<strong id="coreClock">04:00</strong>
+<p id="coreSetLabel">3 sets · 1 minute each</p>
+<div class="core-controls">
+<button class="secondary" id="coreStartButton" onclick="startCore()">Start core</button>
+<button class="secondary" onclick="pauseCore()">Pause</button>
 <button class="secondary" onclick="resetCore()">Reset</button>
+</div>
 </div>
 </section>
 
@@ -150,155 +158,173 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 <button class="secondary" onclick="resetWorkout()">Reset workout</button>
 </div>
 </section>
+
 <footer>YOUR TRAINING. YOUR PROGRESS. YOUR PACE.</footer>
 </main>
-</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://lmhzqcbupghduvtjvbvu.supabase.co";
-const SUPABASE_KEY="sb_publishable_wPcvIkcXLyl6Ud51yo1Acg_LGvv_6cf";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL="https://lmhzqcbupghduvtjbvbu.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_wPcvIkcXLyl6Ud51yo1Acg_LGvv_6cf";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null,cloudSaveTimer=null,loadingCloud=false;
 
 const plans=[
 {title:"Full Body Strength & Core",info:"Tuesday · Strength + Core + Cardio",items:[
-["Dumbbell Goblet Squat",3,10,60],["Dumbbell Chest Press",3,10,60],
-["Seated Cable Row",3,10,40],["Dumbbell Romanian Deadlift",3,10,40],
-["Dumbbell Lateral Raises",2,12,40]]},
+["Dumbbell Goblet Squat",3,10,60],
+["Dumbbell Chest Press",3,10,60],
+["Seated Cable Row",3,10,40],
+["Dumbbell Romanian Deadlift",3,10,40],
+["Dumbbell Lateral Raises",2,12,40]
+]},
 {title:"Lower Body, Back & Arms",info:"Thursday · Strength + Core + Cardio",items:[
-["Dumbbell Reverse Lunge",3,10,60],["Hip Thrust",3,12,60],
-["Lat Pulldown",3,10,40],["Dumbbell Hammer Curl",2,12,40],
-["Cable Tricep Pushdown",2,12,40]]},
+["Dumbbell Reverse Lunge",3,10,60],
+["Hip Thrust",3,12,60],
+["Lat Pulldown",3,10,40],
+["Dumbbell Hammer Curl",2,12,40],
+["Cable Tricep Pushdown",2,12,40]
+]},
 {title:"Full Body Strength & Conditioning",info:"Saturday · Strength + Core + Cardio",items:[
-["Dumbbell Step Up",3,10,60],["Seated Dumbbell Shoulder Press",3,10,60],
-["Dumbbell Bent Over Row",3,10,40],["Dumbbell Sumo Squat",3,12,40],
-["Glute Bridge",2,15,40]]}
+["Dumbbell Step Up",3,10,60],
+["Seated Dumbbell Shoulder Press",3,10,60],
+["Dumbbell Bent Over Row",3,10,40],
+["Dumbbell Sumo Squat",3,12,40],
+["Glute Bridge",2,15,40]
+]}
 ];
 
-const storageKey="trainingClubData";
-let data={completed:0,done:{},weights:{},notes:{},history:[]};
-let currentUser=null,day=0,timerInterval=null,seconds=0;
-let coreInterval=null,coreStep=0,coreTime=20;
-let saveTimer=null,cloudReady=false;
+const exerciseAlternatives={
+"Dumbbell Goblet Squat":["Leg Press","Dumbbell Front Squat","Smith Machine Squat"],
+"Dumbbell Chest Press":["Machine Chest Press","Cable Chest Press","Push-Ups"],
+"Seated Cable Row":["Chest-Supported Dumbbell Row","Machine Seated Row","Single-Arm Cable Row"],
+"Dumbbell Romanian Deadlift":["Barbell Romanian Deadlift","Cable Pull-Through","45-Degree Back Extension"],
+"Dumbbell Lateral Raises":["Cable Lateral Raise","Machine Lateral Raise","Lean-Away Dumbbell Lateral Raise"],
+"Dumbbell Reverse Lunge":["Walking Lunge","Split Squat","Smith Machine Reverse Lunge"],
+"Hip Thrust":["Glute Bridge","Smith Machine Hip Thrust","Cable Glute Kickback"],
+"Lat Pulldown":["Assisted Pull-Up","Single-Arm Lat Pulldown","Resistance-Band Pulldown"],
+"Dumbbell Hammer Curl":["Rope Hammer Curl","Cross-Body Hammer Curl","Neutral-Grip Machine Curl"],
+"Cable Tricep Pushdown":["Overhead Cable Tricep Extension","Dumbbell Tricep Kickback","Close-Grip Push-Up"],
+"Dumbbell Step Up":["Reverse Lunge","Leg Press","Bulgarian Split Squat"],
+"Seated Dumbbell Shoulder Press":["Machine Shoulder Press","Arnold Press","Landmine Press"],
+"Dumbbell Bent Over Row":["Chest-Supported Row","Seated Cable Row","Single-Arm Dumbbell Row"],
+"Dumbbell Sumo Squat":["Kettlebell Sumo Squat","Leg Press (Wide Stance)","Smith Machine Sumo Squat"],
+"Glute Bridge":["Hip Thrust","Cable Glute Kickback","Frog Pump"]
+};
 
-function status(message){
-document.getElementById("syncStatus").textContent=message;
-}
-function authMessage(message){
-document.getElementById("authMessage").textContent=message;
-}
-function showApp(){
-document.getElementById("auth").style.display="none";
-document.getElementById("app").style.display="block";
-document.getElementById("userEmail").textContent=currentUser.email;
-}
+const key="trainingClubData";
+let data;
+try{data=JSON.parse(localStorage.getItem(key))||{};}catch(e){data={};}
+data.completed=data.completed||0;
+data.done=data.done||{};
+data.weights=data.weights||{};
+data.notes=data.notes||{};
+data.history=data.history||[];
+data.exerciseChoices=data.exerciseChoices||{};
 
-async function signUp(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-if(!email||password.length<6){authMessage("Enter an email and a password of at least 6 characters.");return;}
-authMessage("Creating your account...");
-const {error}=await supabaseClient.auth.signUp({
-email,password,
-options:{emailRedirectTo:"https://justinbass0519-pixel.github.io/justin-fitness/"}
+let day=0,timerInterval=null,seconds=0;
+let coreInterval=null,coreRunning=false,coreSet=1,corePhase="work",coreRemaining=20,coreElapsed=0;
+
+function getWorkoutItems(dayIndex){
+return plans[dayIndex].items.map((item,i)=>{
+const original=item[0];
+const selected=data.exerciseChoices?.[dayIndex+"-"+i]||original;
+return [selected,item[1],item[2],item[3],original];
 });
-authMessage(error?error.message:"Account created! Check your email for the confirmation link, then log in.");
-}
-
-async function signIn(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-if(!email||!password){authMessage("Enter your email and password.");return;}
-authMessage("Signing in...");
-const {data:result,error}=await supabaseClient.auth.signInWithPassword({email,password});
-if(error){authMessage(error.message);return;}
-currentUser=result.user;
-await startApp();
-}
-
-async function signOut(){
-await saveToCloud();
-await supabaseClient.auth.signOut();
-currentUser=null;
-cloudReady=false;
-document.getElementById("app").style.display="none";
-document.getElementById("auth").style.display="block";
-authMessage("You have been logged out.");
-}
-
-async function startApp(){
-showApp();
-status("Loading your saved workouts...");
-await loadCloudData();
-cloudReady=true;
-render();
-updateDashboard();
-selectDay(0);
-status("Synced to your account ✓");
-}
-
-async function loadCloudData(){
-try{
-const {data:row,error}=await supabaseClient
-.from("workout_data")
-.select("data")
-.eq("user_id",currentUser.id)
-.maybeSingle();
-
-if(error)throw error;
-
-if(row&&row.data){
-data={...data,...row.data};
-localStorage.setItem(storageKey,JSON.stringify(data));
-}else{
-const local=JSON.parse(localStorage.getItem(storageKey)||"null");
-if(local)data={...data,...local};
-await saveToCloud();
-}
-}catch(error){
-console.error(error);
-status("Cloud sync issue: "+error.message);
-const local=JSON.parse(localStorage.getItem(storageKey)||"null");
-if(local)data={...data,...local};
-}
 }
 
 function save(){
-localStorage.setItem(storageKey,JSON.stringify(data));
-if(!currentUser||!cloudReady)return;
-status("Saving...");
-clearTimeout(saveTimer);
-saveTimer=setTimeout(saveToCloud,700);
-}
-
-async function saveToCloud(){
-if(!currentUser)return;
-try{
-const {error}=await supabaseClient.from("workout_data").upsert({
-user_id:currentUser.id,
-data:data,
-updated_at:new Date().toISOString()
-},{onConflict:"user_id"});
-if(error)throw error;
-status("All progress synced ✓");
-}catch(error){
-console.error(error);
-status("Sync error: "+error.message);
+localStorage.setItem(key,JSON.stringify(data));
+if(currentUser&&!loadingCloud){
+clearTimeout(cloudSaveTimer);
+cloudSaveTimer=setTimeout(syncToCloud,700);
 }
 }
 
-function dateKey(date){
-return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+function setAuthStatus(message){document.getElementById("authStatus").textContent=message;}
+
+function updateAuthUI(){
+const loggedIn=!!currentUser;
+document.getElementById("authEmail").disabled=loggedIn;
+document.getElementById("authPassword").disabled=loggedIn;
+document.getElementById("signUpButton").hidden=loggedIn;
+document.getElementById("loginButton").hidden=loggedIn;
+document.getElementById("logoutButton").hidden=!loggedIn;
 }
+
+async function signUp(){
+const email=document.getElementById("authEmail").value.trim();
+const password=document.getElementById("authPassword").value;
+if(!email||!password){setAuthStatus("Enter your email and password first.");return;}
+if(password.length<6){setAuthStatus("Use a password with at least 6 characters.");return;}
+setAuthStatus("Creating your account...");
+const {data:result,error}=await supabaseClient.auth.signUp({email,password});
+if(error){setAuthStatus(error.message);return;}
+if(result.session){await handleSignedIn(result.session.user);}
+else{setAuthStatus("Account created. Check your email for a confirmation link, then come back and log in.");}
+}
+
+async function logIn(){
+const email=document.getElementById("authEmail").value.trim();
+const password=document.getElementById("authPassword").value;
+if(!email||!password){setAuthStatus("Enter your email and password first.");return;}
+setAuthStatus("Logging in...");
+const {data:result,error}=await supabaseClient.auth.signInWithPassword({email,password});
+if(error){setAuthStatus(error.message);return;}
+await handleSignedIn(result.user);
+}
+
+async function logOut(){
+const {error}=await supabaseClient.auth.signOut();
+if(error){setAuthStatus(error.message);return;}
+currentUser=null;updateAuthUI();setAuthStatus("Logged out. Your last saved workouts remain on this device.");
+}
+
+async function handleSignedIn(user){
+currentUser=user;updateAuthUI();
+setAuthStatus("Signed in. Loading your cloud workouts...");
+loadingCloud=true;
+const {data:row,error}=await supabaseClient.from("workout_data").select("data").eq("user_id",user.id).maybeSingle();
+if(error){loadingCloud=false;setAuthStatus("Signed in, but couldn't load cloud data: "+error.message);return;}
+if(row&&row.data){
+data={...data,...row.data};
+data.completed=Number(data.completed)||0;
+data.done=data.done||{};data.weights=data.weights||{};data.notes=data.notes||{};data.history=data.history||[];data.exerciseChoices=data.exerciseChoices||{};
+localStorage.setItem(key,JSON.stringify(data));
+render();updateDashboard();document.getElementById("notes").value=data.notes[day]||"";
+setAuthStatus("Cloud sync is on. Your workouts are loaded and will sync across devices.");
+}else{
+const {error:saveError}=await supabaseClient.from("workout_data").upsert({user_id:user.id,data,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+if(saveError)setAuthStatus("Signed in, but couldn't create your cloud record: "+saveError.message);
+else setAuthStatus("Cloud sync is on. Your existing workouts from this device were uploaded.");
+}
+loadingCloud=false;
+}
+
+async function syncToCloud(){
+if(!currentUser||loadingCloud)return;
+setAuthStatus("Saving your workout data to the cloud...");
+const {error}=await supabaseClient.from("workout_data").upsert({user_id:currentUser.id,data,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+if(error)setAuthStatus("Cloud sync issue: "+error.message);
+else setAuthStatus("Cloud sync is on · Last saved just now.");
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+if(event==="SIGNED_IN"&&session?.user&&currentUser?.id!==session.user.id){
+setTimeout(()=>handleSignedIn(session.user),0);
+}
+if(event==="SIGNED_OUT"){currentUser=null;updateAuthUI();}
+});
+
+function dateKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");}
 function mondayOf(date){
 const d=new Date(date);d.setHours(0,0,0,0);
-d.setDate(d.getDate()-((d.getDay()+6)%7));
+const offset=(d.getDay()+6)%7;d.setDate(d.getDate()-offset);
 return dateKey(d);
 }
 
 function updateDashboard(){
-const now=new Date(),weekStart=mondayOf(now);
-const weekEnd=new Date(now);weekEnd.setDate(weekEnd.getDate()+7);weekEnd.setHours(0,0,0,0);
+const now=new Date(),weekStart=mondayOf(now),weekEnd=new Date(now);
+weekEnd.setDate(weekEnd.getDate()+7);weekEnd.setHours(0,0,0,0);
 const weekly=data.history.filter(h=>{
 const d=new Date(h.date);
 return d>=new Date(weekStart+"T00:00:00")&&d<weekEnd;
@@ -308,21 +334,16 @@ document.getElementById("weeklyCount").textContent=weekly+"/3";
 document.getElementById("weeklyBar").style.width=Math.min(100,weekly/3*100)+"%";
 document.getElementById("weekLabel").textContent="Week of "+new Date(weekStart+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
 document.getElementById("weeklyMessage").textContent=weekly>=3?"Weekly goal achieved! Great work!":weekly===0?"Let's get your first workout in!":weekly+" workout"+(weekly===1?"":"s")+" completed. "+(3-weekly)+" more to reach your goal.";
-
 const best={};
 data.history.forEach(h=>(h.exercises||[]).forEach(ex=>{
 if(ex.weight>0&&(!best[ex.name]||ex.weight>best[ex.name]))best[ex.name]=ex.weight;
 }));
+const recordList=document.getElementById("records");
 const entries=Object.entries(best).sort((a,b)=>a[0].localeCompare(b[0]));
 document.getElementById("recordCount").textContent=entries.length;
-document.getElementById("records").innerHTML=entries.length?
-entries.map(([name,weight])=>`<div class="record-item"><span>${name}</span><strong>${weight} lbs</strong></div>`).join("") :
-'<p class="muted">Complete your first workout to start building records.</p>';
-
-document.getElementById("history").innerHTML=data.history.length?
-[...data.history].reverse().slice(0,5).map(h=>
-`<div class="history-item"><strong>${h.title}</strong><br><span class="muted">${new Date(h.date).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})} · ${h.sets} sets completed</span></div>`
-).join(""):'<p class="muted">Your completed workouts will appear here.</p>';
+recordList.innerHTML=entries.length?entries.map(([name,weight])=>`<div class="record-item"><span>${name}</span><strong>${weight} lbs</strong></div>`).join(""):'<p class="muted">Complete your first workout to start building records.</p>';
+const history=document.getElementById("history");
+history.innerHTML=data.history.length?[...data.history].reverse().slice(0,5).map(h=>`<div class="history-item"><strong>${h.title}</strong><br><span class="muted">${new Date(h.date).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})} · ${h.sets} sets completed</span></div>`).join(""):'<p class="muted">Your completed workouts will appear here.</p>';
 }
 
 function selectDay(n){
@@ -338,25 +359,35 @@ function render(){
 const list=document.getElementById("exercises");
 list.innerHTML="";
 let total=0,finished=0;
-plans[day].items.forEach((item,i)=>{
-const [name,sets,reps,rest]=item;
+getWorkoutItems(day).forEach((item,i)=>{
+const [name,sets,reps,rest,original]=item;
 let html=`<div class="exercise"><h3>${name}</h3><p>${sets} sets × ${reps} reps · ${rest} sec rest</p>`;
+const alternatives=exerciseAlternatives[original]||[];
+html+=`<div class="exercise-tools"><select aria-label="Replace ${original}" onchange="replaceExercise(${day},${i},this.value)"><option value="${original}" ${name===original?'selected':''}>Original: ${original}</option>${alternatives.map(option=>`<option value="${option}" ${name===option?'selected':''}>Replace with: ${option}</option>`).join("")}</select><a class="demo-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name+' exercise demonstration proper form')}" target="_blank" rel="noopener noreferrer">Watch demo ↗</a></div>`;
 for(let s=0;s<sets;s++){
 total++;
 const id=day+"-"+i+"-"+s,isDone=!!data.done[id];
 if(isDone)finished++;
-html+=`<div class="controls" style="margin:8px 0">
-<span style="font-size:12px;min-width:43px">Set ${s+1}</span>
-<input class="weight" type="number" min="0" placeholder="Weight" value="${data.weights[id]||""}" onchange="setWeight('${id}',this.value)">
-<span class="muted">lbs</span>
-<button class="${isDone?'done':'secondary'}" onclick="toggleSet('${id}')">${isDone?'✓ Done':'Complete'}</button>
-</div>`;
+html+=`<div class="controls" style="margin:8px 0"><span style="font-size:12px;min-width:43px">Set ${s+1}</span><input type="number" min="0" placeholder="Weight" value="${data.weights[id]||""}" onchange="setWeight('${id}',this.value)"><span class="muted">lbs</span><button class="${isDone?'done':'secondary'}" onclick="toggleSet('${id}')">${isDone?'✓ Done':'Complete'}</button></div>`;
 }
 html+=`<button class="primary" style="margin-top:8px" onclick="startRest(${rest})">Start ${rest}s rest</button></div>`;
 list.innerHTML+=html;
 });
 document.getElementById("progressBar").style.width=(finished/total*100)+"%";
 document.getElementById("progressText").textContent=finished+" of "+total+" sets completed";
+}
+
+function replaceExercise(dayIndex,itemIndex,newName){
+const original=plans[dayIndex].items[itemIndex][0],choiceKey=dayIndex+"-"+itemIndex;
+const oldName=data.exerciseChoices[choiceKey]||original;
+if(oldName===newName)return;
+for(let set=0;set<plans[dayIndex].items[itemIndex][1];set++){
+const id=dayIndex+"-"+itemIndex+"-"+set;
+delete data.done[id];delete data.weights[id];
+}
+if(newName===original)delete data.exerciseChoices[choiceKey];
+else data.exerciseChoices[choiceKey]=newName;
+save();render();
 }
 
 function setWeight(id,value){data.weights[id]=value;save();}
@@ -366,49 +397,80 @@ function startRest(n){
 clearInterval(timerInterval);seconds=n;showTimer();
 timerInterval=setInterval(()=>{
 seconds--;showTimer();
-if(seconds<=0){clearInterval(timerInterval);timerInterval=null;document.getElementById("restLabel").textContent="REST COMPLETE!";}
+if(seconds<=0){
+clearInterval(timerInterval);timerInterval=null;
+document.getElementById("restLabel").textContent="REST COMPLETE!";
+}
 },1000);
 }
 function showTimer(){
 let el=document.getElementById("restTimer");
 if(!el){
 el=document.createElement("div");el.id="restTimer";el.className="timer";
-document.getElementById("exercises").appendChild(el);
+document.querySelectorAll(".panel")[4].appendChild(el);
 }
 el.innerHTML=`<p id="restLabel">REST PERIOD</p><strong>${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}</strong><button class="secondary" onclick="pauseRest()">Pause</button><button class="secondary" onclick="clearRest()">Stop</button>`;
 }
 function pauseRest(){clearInterval(timerInterval);timerInterval=null;}
 function clearRest(){clearInterval(timerInterval);timerInterval=null;document.getElementById("restTimer")?.remove();}
 
-function startCore(){
-if(coreInterval)return;
-coreInterval=setInterval(()=>{
-coreTime--;
-if(coreTime<=0){
-coreStep++;
-if(coreStep>=18){
-clearInterval(coreInterval);coreInterval=null;coreTime=0;
-document.getElementById("coreClock").textContent="00:00";
+function updateCoreDisplay(){
+const totalRemaining=240-coreElapsed;
+const mins=Math.floor(totalRemaining/60),secs=totalRemaining%60;
+document.getElementById("coreClock").textContent=String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0");
+const labels={work:"WORK",rest:"REST",break:"RECOVERY BREAK"};
+document.getElementById("coreLabel").textContent=labels[corePhase]||"READY WHEN YOU ARE";
+document.getElementById("coreSetLabel").textContent=coreSet<=3?"Set "+coreSet+" of 3 · "+coreRemaining+" sec remaining":"Core complete!";
+}
+function advanceCore(){
+coreElapsed++;coreRemaining--;
+if(coreRemaining<=0){
+if(corePhase==="work"){corePhase="rest";coreRemaining=10;}
+else if(corePhase==="rest"){
+if(coreSet<3){corePhase="work";coreRemaining=20;}
+else{corePhase="done";}
+}
+else if(corePhase==="break"){coreSet++;corePhase="work";coreRemaining=20;}
+}
+if(coreElapsed===60||coreElapsed===150){corePhase="break";coreRemaining=30;}
+if(coreElapsed>=240||corePhase==="done"){
+coreElapsed=240;corePhase="done";coreRunning=false;
+clearInterval(coreInterval);coreInterval=null;
 document.getElementById("coreLabel").textContent="CORE COMPLETE!";
+document.getElementById("coreSetLabel").textContent="All 3 sets finished";
+document.getElementById("coreClock").textContent="00:00";
+document.getElementById("coreStartButton").textContent="Start again";
 return;
 }
-coreTime=coreStep%2===0?20:10;
+updateCoreDisplay();
 }
-document.getElementById("coreClock").textContent="00:"+String(coreTime).padStart(2,"0");
-document.getElementById("coreLabel").textContent=coreStep%2===0?"WORK":"REST";
-},1000);
+function startCore(){
+if(corePhase==="done")resetCore();
+if(coreRunning)return;
+coreRunning=true;
+document.getElementById("coreStartButton").textContent="Resume";
+coreInterval=setInterval(advanceCore,1000);
+}
+function pauseCore(){
+if(!coreRunning)return;
+clearInterval(coreInterval);coreInterval=null;coreRunning=false;
+document.getElementById("coreLabel").textContent="PAUSED · "+(corePhase==="break"?"RECOVERY BREAK":corePhase.toUpperCase());
+document.getElementById("coreStartButton").textContent="Resume";
 }
 function resetCore(){
-clearInterval(coreInterval);coreInterval=null;coreStep=0;coreTime=20;
-document.getElementById("coreClock").textContent="00:20";
+clearInterval(coreInterval);coreInterval=null;coreRunning=false;
+coreSet=1;corePhase="work";coreRemaining=20;coreElapsed=0;
+document.getElementById("coreStartButton").textContent="Start core";
+updateCoreDisplay();
 document.getElementById("coreLabel").textContent="READY WHEN YOU ARE";
 }
 
 function saveNotes(){data.notes[day]=document.getElementById("notes").value;save();}
 
-async function finishWorkout(){
-const plan=plans[day];let total=0,count=0;const exercises=[];
-plan.items.forEach((item,i)=>{
+function finishWorkout(){
+const plan=plans[day],workoutItems=getWorkoutItems(day);
+let total=0,count=0;const exercises=[];
+workoutItems.forEach((item,i)=>{
 const [name,sets]=item;
 for(let s=0;s<sets;s++){
 total++;const id=day+"-"+i+"-"+s;
@@ -420,32 +482,20 @@ if(weight>0)exercises.push({name,weight});
 if(count<total&&!confirm("You still have unfinished sets. Complete the workout anyway?"))return;
 data.completed++;
 data.history.push({date:new Date().toISOString(),day,title:plan.title,sets:count,exercises,notes:data.notes[day]||""});
-plan.items.forEach((item,i)=>{for(let s=0;s<item[1];s++)delete data.done[day+"-"+i+"-"+s];});
-save();render();updateDashboard();
-await saveToCloud();
-alert("Workout complete! Great work!");
+workoutItems.forEach((item,i)=>{for(let s=0;s<item[1];s++)delete data.done[day+"-"+i+"-"+s];});
+save();render();updateDashboard();alert("Workout complete! Great work!");
 }
-
 function resetWorkout(){
 if(!confirm("Reset all sets for this workout?"))return;
-plans[day].items.forEach((item,i)=>{for(let s=0;s<item[1];s++)delete data.done[day+"-"+i+"-"+s];});
+getWorkoutItems(day).forEach((item,i)=>{for(let s=0;s<item[1];s++)delete data.done[day+"-"+i+"-"+s];});
 save();render();
 }
 
-async function init(){
-const {data:result}=await supabaseClient.auth.getSession();
-if(result.session){
-currentUser=result.session.user;
-await startApp();
-}
-}
-supabaseClient.auth.onAuthStateChange(async(event,session)=>{
-if(event==="SIGNED_IN"&&session&&!currentUser){
-currentUser=session.user;
-await startApp();
-}
-});
-init();
+render();updateDashboard();updateAuthUI();
+(async()=>{
+const {data:sessionData}=await supabaseClient.auth.getSession();
+if(sessionData.session?.user)await handleSignedIn(sessionData.session.user);
+})();
 </script>
 </body>
 </html>
