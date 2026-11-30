@@ -15,18 +15,18 @@ header small{color:#b9d2c1;letter-spacing:2px;font-weight:bold}
 header h1{font-size:29px;margin:9px 0 5px;letter-spacing:1px}
 header p{color:#d0ddd4;font-size:13px}
 main{max-width:680px;margin:auto;padding:18px 15px 45px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 19px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:19px}
 .stat{background:white;border-radius:13px;padding:14px 8px;text-align:center}
 .stat strong{display:block;font-size:23px}
 .stat span{font-size:11px;color:var(--muted)}
 h2{font-size:19px;margin:22px 0 12px}
+.panel{background:white;border-radius:16px;padding:17px;margin-top:15px}
+.panel h2{margin:0 0 8px}
+.muted{color:var(--muted);font-size:12px}
 .days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .day{background:white;border:1px solid #e4e8e3;padding:12px 5px;border-radius:12px;color:var(--green);font-weight:bold}
 .day.active{background:var(--green);color:white}
 .day small{display:block;font-size:10px;margin-top:5px;opacity:.75}
-.panel{background:white;border-radius:16px;padding:17px;margin-top:15px}
-.panel h2{margin:0 0 5px}
-.muted{color:var(--muted);font-size:12px}
 .exercise{border-top:1px solid #edf0ec;padding:16px 0}
 .exercise:first-of-type{margin-top:12px}
 .exercise h3{font-size:15px;margin:0 0 5px}
@@ -38,14 +38,23 @@ button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:
 .secondary{background:#eaf0eb;color:var(--green)}
 .done{background:#d9ebde;color:#245b38}
 button:disabled{opacity:.5}
+.progress{height:8px;background:#e7ebe6;border-radius:8px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#70a581;width:0%;transition:.2s}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1}
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dashboard-item{background:#f4f5f1;border-radius:12px;padding:13px}
+.dashboard-item strong{font-size:24px;display:block}
+.dashboard-item span{font-size:11px;color:var(--muted)}
+.history-item{padding:12px 0;border-bottom:1px solid #edf0ec;font-size:13px}
+.history-item:last-child{border:0}
+.record-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #edf0ec;font-size:13px}
+.record-item:last-child{border:0}
 .timer{text-align:center;background:var(--green);color:white;border-radius:17px;padding:20px;margin-top:15px}
 .timer strong{font-size:42px;display:block;margin:10px}
 .timer p{font-size:12px;color:#c5d7cb}
 .timer button{margin:4px}
-.progress{height:7px;background:#e7ebe6;border-radius:8px;overflow:hidden;margin:12px 0}
-.progress div{height:100%;background:#70a581;width:0%;transition:.2s}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.actions button{flex:1}
+textarea{width:100%;height:90px;border:1px solid #dce2dc;border-radius:10px;padding:12px;font:14px Arial}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 </style>
 </head>
@@ -55,6 +64,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 <h1>TRAINING CLUB</h1>
 <p>BUILD MUSCLE · BUILD CONSISTENCY · GET STRONGER</p>
 </header>
+
 <main>
 <div class="stats">
 <div class="stat"><strong id="completed">0</strong><span>Workouts completed</span></div>
@@ -62,8 +72,37 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 <div class="stat"><strong>45</strong><span>Minutes max</span></div>
 </div>
 
+<section class="panel">
+<h2>Your progress</h2>
+<p class="muted" id="weekLabel">This week's training</p>
+<div class="dashboard-grid">
+<div class="dashboard-item">
+<strong id="weeklyCount">0/3</strong>
+<span>Weekly workouts</span>
+</div>
+<div class="dashboard-item">
+<strong id="recordCount">0</strong>
+<span>Personal records</span>
+</div>
+</div>
+<div class="progress"><div id="weeklyBar"></div></div>
+<p class="muted" id="weeklyMessage">Let's get your first workout in!</p>
+</section>
+
+<section class="panel">
+<h2>Personal records 🏆</h2>
+<p class="muted">Your highest recorded weights by exercise.</p>
+<div id="records"><p class="muted">Complete your first workout to start building records.</p></div>
+</section>
+
+<section class="panel">
+<h2>Workout history</h2>
+<p class="muted">Your five most recent completed workouts.</p>
+<div id="history"><p class="muted">Your completed workouts will appear here.</p></div>
+</section>
+
 <h2>Your weekly training</h2>
-<div class="days" id="days">
+<div class="days">
 <button class="day active" onclick="selectDay(0)">DAY 1<small>Full Body</small></button>
 <button class="day" onclick="selectDay(1)">DAY 2<small>Lower + Upper</small></button>
 <button class="day" onclick="selectDay(2)">DAY 3<small>Full Body</small></button>
@@ -71,7 +110,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 
 <section class="panel">
 <h2 id="workoutTitle">Full Body Strength & Core</h2>
-<p class="muted" id="workoutInfo">Tuesday · 40–45 minutes · Strength + Core</p>
+<p class="muted" id="workoutInfo">Tuesday · Strength + Core + Cardio</p>
 <div class="progress"><div id="progressBar"></div></div>
 <p class="muted" id="progressText">0 sets completed</p>
 <div id="exercises"></div>
@@ -90,12 +129,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 
 <section class="panel">
 <h2>Workout notes</h2>
-<textarea id="notes" placeholder="How did today's workout feel? What weights did you use?" style="width:100%;height:90px;border:1px solid #dce2dc;border-radius:10px;padding:12px;font:14px Arial" oninput="saveNotes()"></textarea>
+<textarea id="notes" placeholder="How did today's workout feel? What weights did you use?" oninput="saveNotes()"></textarea>
 <div class="actions">
 <button class="primary" onclick="finishWorkout()">Complete workout ✓</button>
 <button class="secondary" onclick="resetWorkout()">Reset workout</button>
 </div>
 </section>
+
 <footer>YOUR TRAINING. YOUR PROGRESS. YOUR PACE.</footer>
 </main>
 
@@ -110,8 +150,7 @@ items:[
 ["Seated Cable Row",3,10,40],
 ["Dumbbell Romanian Deadlift",3,10,40],
 ["Dumbbell Lateral Raises",2,12,40]
-]
-},
+]},
 {
 title:"Lower Body, Back & Arms",
 info:"Thursday · Strength + Core + Cardio",
@@ -121,8 +160,7 @@ items:[
 ["Lat Pulldown",3,10,40],
 ["Dumbbell Hammer Curl",2,12,40],
 ["Cable Tricep Pushdown",2,12,40]
-]
-},
+]},
 {
 title:"Full Body Strength & Conditioning",
 info:"Saturday · Strength + Core + Cardio",
@@ -132,20 +170,86 @@ items:[
 ["Dumbbell Bent Over Row",3,10,40],
 ["Dumbbell Sumo Squat",3,12,40],
 ["Glute Bridge",2,15,40]
-]
-}
+]}
 ];
 
-let day=0,done={},weights={},timerInterval=null,seconds=0;
-let coreInterval=null,coreStep=0,coreTime=20;
 const key="trainingClubData";
-let data=JSON.parse(localStorage.getItem(key)||'{"completed":0,"done":{},"weights":{},"notes":{}}');
-done=data.done;weights=data.weights;
+let data;
+try{
+data=JSON.parse(localStorage.getItem(key))||{};
+}catch(e){data={};}
+
+data.completed=data.completed||0;
+data.done=data.done||{};
+data.weights=data.weights||{};
+data.notes=data.notes||{};
+data.history=data.history||[];
+
+let day=0,timerInterval=null,seconds=0;
+let coreInterval=null,coreStep=0,coreTime=20;
 
 function save(){
-data.done=done;data.weights=weights;
 localStorage.setItem(key,JSON.stringify(data));
 }
+
+function dateKey(date){
+return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+}
+
+function mondayOf(date){
+const d=new Date(date);
+d.setHours(0,0,0,0);
+const offset=(d.getDay()+6)%7;
+d.setDate(d.getDate()-offset);
+return dateKey(d);
+}
+
+function updateDashboard(){
+const now=new Date();
+const weekStart=mondayOf(now);
+const weekEnd=new Date(now);
+weekEnd.setDate(weekEnd.getDate()+7);
+weekEnd.setHours(0,0,0,0);
+
+const weekly=data.history.filter(h=>{
+const d=new Date(h.date);
+return d>=new Date(weekStart+"T00:00:00")&&d<weekEnd;
+}).length;
+
+document.getElementById("completed").textContent=data.completed;
+document.getElementById("weeklyCount").textContent=weekly+"/3";
+document.getElementById("weeklyBar").style.width=Math.min(100,weekly/3*100)+"%";
+document.getElementById("weekLabel").textContent="Week of "+new Date(weekStart+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+
+document.getElementById("weeklyMessage").textContent=
+weekly>=3?"Weekly goal achieved! Great work!":
+weekly===0?"Let's get your first workout in!":
+weekly+" workout"+(weekly===1?"":"s")+" completed. "+(3-weekly)+" more to reach your goal.";
+
+const best={};
+data.history.forEach(h=>{
+(h.exercises||[]).forEach(ex=>{
+if(ex.weight>0){
+if(!best[ex.name]||ex.weight>best[ex.name])best[ex.name]=ex.weight;
+}
+});
+});
+
+const recordList=document.getElementById("records");
+const entries=Object.entries(best).sort((a,b)=>a[0].localeCompare(b[0]));
+document.getElementById("recordCount").textContent=entries.length;
+
+recordList.innerHTML=entries.length?entries.map(([name,weight])=>
+`<div class="record-item"><span>${name}</span><strong>${weight} lbs</strong></div>`
+).join(""):'<p class="muted">Complete your first workout to start building records.</p>';
+
+const history=document.getElementById("history");
+history.innerHTML=data.history.length?
+[...data.history].reverse().slice(0,5).map(h=>
+`<div class="history-item"><strong>${h.title}</strong><br><span class="muted">${new Date(h.date).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})} · ${h.sets} sets completed</span></div>`
+).join(""):'<p class="muted">Your completed workouts will appear here.</p>';
+}
+
 function selectDay(n){
 day=n;
 document.querySelectorAll(".day").forEach((b,i)=>b.classList.toggle("active",i===n));
@@ -154,22 +258,24 @@ document.getElementById("workoutInfo").textContent=plans[n].info;
 document.getElementById("notes").value=data.notes[n]||"";
 render();
 }
+
 function render(){
 const list=document.getElementById("exercises");
 list.innerHTML="";
 let total=0,finished=0;
+
 plans[day].items.forEach((item,i)=>{
 const [name,sets,reps,rest]=item;
-let html=`<div class="exercise"><h3>${name}</h3>
-<p>${sets} sets × ${reps} reps · ${rest} sec rest</p>`;
+let html=`<div class="exercise"><h3>${name}</h3><p>${sets} sets × ${reps} reps · ${rest} sec rest</p>`;
+
 for(let s=0;s<sets;s++){
 total++;
 let id=day+"-"+i+"-"+s;
-let isDone=!!done[id];
+let isDone=!!data.done[id];
 if(isDone)finished++;
 html+=`<div class="controls" style="margin:8px 0">
 <span style="font-size:12px;min-width:43px">Set ${s+1}</span>
-<input type="number" min="0" placeholder="Weight" value="${weights[id]||""}" onchange="setWeight('${id}',this.value)">
+<input type="number" min="0" placeholder="Weight" value="${data.weights[id]||""}" onchange="setWeight('${id}',this.value)">
 <span class="muted">lbs</span>
 <button class="${isDone?'done':'secondary'}" onclick="toggleSet('${id}')">${isDone?'✓ Done':'Complete'}</button>
 </div>`;
@@ -177,68 +283,143 @@ html+=`<div class="controls" style="margin:8px 0">
 html+=`<button class="primary" style="margin-top:8px" onclick="startRest(${rest})">Start ${rest}s rest</button></div>`;
 list.innerHTML+=html;
 });
+
 document.getElementById("progressBar").style.width=(finished/total*100)+"%";
 document.getElementById("progressText").textContent=finished+" of "+total+" sets completed";
-document.getElementById("completed").textContent=data.completed||0;
 }
-function setWeight(id,value){weights[id]=value;save()}
-function toggleSet(id){done[id]=!done[id];save();render()}
+
+function setWeight(id,value){
+data.weights[id]=value;
+save();
+}
+
+function toggleSet(id){
+data.done[id]=!data.done[id];
+save();
+render();
+}
+
 function startRest(n){
-clearInterval(timerInterval);seconds=n;showTimer();
+clearInterval(timerInterval);
+seconds=n;
+showTimer();
 timerInterval=setInterval(()=>{
-seconds--;showTimer();
-if(seconds<=0){clearInterval(timerInterval);timerInterval=null;
-document.getElementById("restLabel").textContent="REST COMPLETE!"; 
+seconds--;
+showTimer();
+if(seconds<=0){
+clearInterval(timerInterval);
+timerInterval=null;
+document.getElementById("restLabel").textContent="REST COMPLETE!";
 }
 },1000);
 }
+
 function showTimer(){
 let el=document.getElementById("restTimer");
 if(!el){
-el=document.createElement("div");el.id="restTimer";el.className="timer";
-document.querySelector(".panel").appendChild(el);
+el=document.createElement("div");
+el.id="restTimer";
+el.className="timer";
+document.querySelectorAll(".panel")[4].appendChild(el);
 }
 el.innerHTML=`<p id="restLabel">REST PERIOD</p><strong>${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}</strong><button class="secondary" onclick="pauseRest()">Pause</button><button class="secondary" onclick="clearRest()">Stop</button>`;
 }
-function pauseRest(){clearInterval(timerInterval);timerInterval=null}
-function clearRest(){clearInterval(timerInterval);timerInterval=null;document.getElementById("restTimer")?.remove()}
+
+function pauseRest(){
+clearInterval(timerInterval);
+timerInterval=null;
+}
+
+function clearRest(){
+clearInterval(timerInterval);
+timerInterval=null;
+document.getElementById("restTimer")?.remove();
+}
+
 function startCore(){
 if(coreInterval)return;
 coreInterval=setInterval(()=>{
 coreTime--;
 if(coreTime<=0){
 coreStep++;
-if(coreStep>=18){resetCore();document.getElementById("coreLabel").textContent="CORE COMPLETE!";return}
+if(coreStep>=18){
+clearInterval(coreInterval);
+coreInterval=null;
+coreTime=0;
+document.getElementById("coreClock").textContent="00:00";
+document.getElementById("coreLabel").textContent="CORE COMPLETE!";
+return;
+}
 coreTime=coreStep%2===0?20:10;
 }
 document.getElementById("coreClock").textContent="00:"+String(coreTime).padStart(2,"0");
 document.getElementById("coreLabel").textContent=coreStep%2===0?"WORK":"REST";
 },1000);
 }
+
 function resetCore(){
-clearInterval(coreInterval);coreInterval=null;coreStep=0;coreTime=20;
+clearInterval(coreInterval);
+coreInterval=null;
+coreStep=0;
+coreTime=20;
 document.getElementById("coreClock").textContent="00:20";
 document.getElementById("coreLabel").textContent="READY WHEN YOU ARE";
 }
+
 function saveNotes(){
 data.notes[day]=document.getElementById("notes").value;
-localStorage.setItem(key,JSON.stringify(data));
+save();
 }
+
 function finishWorkout(){
-let total=plans[day].items.reduce((a,x)=>a+x[1],0);
-let count=0;
-plans[day].items.forEach((x,i)=>{for(let s=0;s<x[1];s++)if(done[day+"-"+i+"-"+s])count++});
-if(count<total&&!confirm("You still have unfinished sets. Complete the workout anyway?"))return;
-data.completed=(data.completed||0)+1;
-plans[day].items.forEach((x,i)=>{for(let s=0;s<x[1];s++)delete done[day+"-"+i+"-"+s]});
-save();render();alert("Workout complete! Great work!");
+const plan=plans[day];
+let total=0,count=0;
+const exercises=[];
+
+plan.items.forEach((item,i)=>{
+const [name,sets]=item;
+for(let s=0;s<sets;s++){
+total++;
+const id=day+"-"+i+"-"+s;
+if(data.done[id])count++;
+const weight=Number(data.weights[id])||0;
+if(weight>0)exercises.push({name,weight});
 }
+});
+
+if(count<total&&!confirm("You still have unfinished sets. Complete the workout anyway?"))return;
+
+data.completed++;
+data.history.push({
+date:new Date().toISOString(),
+day,
+title:plan.title,
+sets:count,
+exercises,
+notes:data.notes[day]||""
+});
+
+plan.items.forEach((item,i)=>{
+for(let s=0;s<item[1];s++)delete data.done[day+"-"+i+"-"+s];
+});
+
+save();
+render();
+updateDashboard();
+alert("Workout complete! Great work!");
+}
+
 function resetWorkout(){
 if(!confirm("Reset all sets for this workout?"))return;
-plans[day].items.forEach((x,i)=>{for(let s=0;s<x[1];s++)delete done[day+"-"+i+"-"+s]});
-save();render();
-}
+plans[day].items.forEach((item,i)=>{
+for(let s=0;s<item[1];s++)delete data.done[day+"-"+i+"-"+s];
+});
+save();
 render();
+}
+
+render();
+updateDashboard();
 </script>
 </body>
 </html>
