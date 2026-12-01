@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,6 +35,9 @@ h2{font-size:19px;margin:22px 0 12px}
 .demo-link{font-size:12px;color:#286345;font-weight:bold;text-decoration:none}
 .demo-link:hover{text-decoration:underline}
 .core-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.core-options{display:grid;gap:8px;margin:12px 0}
+.core-options label{font-size:12px;font-weight:bold}
+.core-options select{width:100%;padding:11px;border:1px solid #dce2dc;border-radius:9px;background:white;color:var(--green);font-size:13px}
 .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 input{width:76px;padding:10px;border:1px solid #dce2dc;border-radius:9px;font-size:14px}
 button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:bold}
@@ -136,6 +138,19 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 </section>
 
 <section class="panel">
+<h2>Choose your core exercises</h2>
+<p class="muted">Pick one movement for each 1-minute set. Each set includes two rounds of 20 seconds of work and 10 seconds of rest.</p>
+<div class="core-options">
+<label for="coreChoice1">Set 1</label>
+<select id="coreChoice1" onchange="setCoreChoice(1,this.value)"></select>
+<label for="coreChoice2">Set 2</label>
+<select id="coreChoice2" onchange="setCoreChoice(2,this.value)"></select>
+<label for="coreChoice3">Set 3</label>
+<select id="coreChoice3" onchange="setCoreChoice(3,this.value)"></select>
+</div>
+</section>
+
+<section class="panel">
 <h2>Core interval timer</h2>
 <p class="muted">4 minutes total · 3 sets · 20 sec work / 10 sec rest · 30 sec between sets</p>
 <div class="timer">
@@ -164,7 +179,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://lmhzqcbupghduvtjvbvu.supabase.co";
+const SUPABASE_URL="https://lmhzqcbupghduvtjbvbu.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_wPcvIkcXLyl6Ud51yo1Acg_LGvv_6cf";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null,cloudSaveTimer=null,loadingCloud=false;
@@ -220,9 +235,12 @@ data.weights=data.weights||{};
 data.notes=data.notes||{};
 data.history=data.history||[];
 data.exerciseChoices=data.exerciseChoices||{};
+data.coreChoices=data.coreChoices||{};
 
 let day=0,timerInterval=null,seconds=0;
 let coreInterval=null,coreRunning=false,coreSet=1,corePhase="work",coreRemaining=20,coreElapsed=0;
+let coreStartedAt=null,corePausedElapsed=0;
+const coreExercises=["Lying Leg Raises","Reverse Crunches","Bicycle Crunches","Dead Bugs","Forearm Plank","Mountain Climbers","Heel Touches","Flutter Kicks"];
 
 function getWorkoutItems(dayIndex){
 return plans[dayIndex].items.map((item,i)=>{
@@ -288,9 +306,9 @@ if(error){loadingCloud=false;setAuthStatus("Signed in, but couldn't load cloud d
 if(row&&row.data){
 data={...data,...row.data};
 data.completed=Number(data.completed)||0;
-data.done=data.done||{};data.weights=data.weights||{};data.notes=data.notes||{};data.history=data.history||[];data.exerciseChoices=data.exerciseChoices||{};
+data.done=data.done||{};data.weights=data.weights||{};data.notes=data.notes||{};data.history=data.history||[];data.exerciseChoices=data.exerciseChoices||{};data.coreChoices=data.coreChoices||{};
 localStorage.setItem(key,JSON.stringify(data));
-render();updateDashboard();document.getElementById("notes").value=data.notes[day]||"";
+render();updateDashboard();renderCoreChoices();document.getElementById("notes").value=data.notes[day]||"";
 setAuthStatus("Cloud sync is on. Your workouts are loaded and will sync across devices.");
 }else{
 const {error:saveError}=await supabaseClient.from("workout_data").upsert({user_id:user.id,data,updated_at:new Date().toISOString()},{onConflict:"user_id"});
@@ -391,68 +409,104 @@ save();render();
 }
 
 function setWeight(id,value){data.weights[id]=value;save();}
-function toggleSet(id){data.done[id]=!data.done[id];save();render();}
+function toggleSet(id){
+const wasDone=!!data.done[id];
+data.done[id]=!wasDone;
+save();render();
+if(wasDone)return;
 
-function startRest(n){
-clearInterval(timerInterval);seconds=n;showTimer();
+const [dayIndex,exerciseIndex,setIndex]=id.split("-").map(Number);
+const item=getWorkoutItems(dayIndex)[exerciseIndex];
+const totalSets=item[1];
+const isFinalSet=setIndex===totalSets-1;
+if(isFinalSet){
+  const isFinalExercise=exerciseIndex===plans[dayIndex].items.length-1;
+  if(!isFinalExercise)startRest(60,"60-SECOND TRANSITION · NEXT EXERCISE");
+}else{
+  startRest(item[3],"REST PERIOD · NEXT SET");
+}
+}
+
+function startRest(n,label="REST PERIOD"){
+clearInterval(timerInterval);
+seconds=n;
+showTimer(label);
 timerInterval=setInterval(()=>{
-seconds--;showTimer();
+seconds--;
+showTimer(label);
 if(seconds<=0){
 clearInterval(timerInterval);timerInterval=null;
-document.getElementById("restLabel").textContent="REST COMPLETE!";
+const labelEl=document.getElementById("restLabel");
+if(labelEl)labelEl.textContent="REST COMPLETE!";
 }
 },1000);
 }
-function showTimer(){
+function showTimer(label="REST PERIOD"){
 let el=document.getElementById("restTimer");
 if(!el){
 el=document.createElement("div");el.id="restTimer";el.className="timer";
-document.querySelectorAll(".panel")[4].appendChild(el);
+document.getElementById("exercises").parentElement.appendChild(el);
 }
-el.innerHTML=`<p id="restLabel">REST PERIOD</p><strong>${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}</strong><button class="secondary" onclick="pauseRest()">Pause</button><button class="secondary" onclick="clearRest()">Stop</button>`;
+el.innerHTML=`<p id="restLabel">${label}</p><strong>${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}</strong><button class="secondary" onclick="pauseRest()">Pause</button><button class="secondary" onclick="clearRest()">Stop</button>`;
 }
 function pauseRest(){clearInterval(timerInterval);timerInterval=null;}
 function clearRest(){clearInterval(timerInterval);timerInterval=null;document.getElementById("restTimer")?.remove();}
 
+function setCoreChoice(setNumber,value){
+data.coreChoices=data.coreChoices||{};
+data.coreChoices[setNumber]=value;
+save();
+}
+function renderCoreChoices(){
+data.coreChoices=data.coreChoices||{};
+for(let setNumber=1;setNumber<=3;setNumber++){
+  const select=document.getElementById("coreChoice"+setNumber);
+  const chosen=data.coreChoices[setNumber]||coreExercises[setNumber-1];
+  select.innerHTML=coreExercises.map(name=>`<option value="${name}" ${name===chosen?"selected":""}>${name}</option>`).join("");
+  select.value=chosen;
+}
+}
 function updateCoreDisplay(){
-const totalRemaining=240-coreElapsed;
+const totalRemaining=Math.max(0,240-coreElapsed);
 const mins=Math.floor(totalRemaining/60),secs=totalRemaining%60;
 document.getElementById("coreClock").textContent=String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0");
-const labels={work:"WORK",rest:"REST",break:"RECOVERY BREAK"};
-document.getElementById("coreLabel").textContent=labels[corePhase]||"READY WHEN YOU ARE";
-document.getElementById("coreSetLabel").textContent=coreSet<=3?"Set "+coreSet+" of 3 · "+coreRemaining+" sec remaining":"Core complete!";
+let phaseLabel="WORK";
+if(coreElapsed>=60&&coreElapsed<90)phaseLabel="RECOVERY BREAK";
+else if(coreElapsed>=150&&coreElapsed<180)phaseLabel="RECOVERY BREAK";
+else if(coreElapsed>=240)phaseLabel="CORE COMPLETE!";
+else {
+  const withinSet=coreElapsed<60?coreElapsed:coreElapsed<150?coreElapsed-90:coreElapsed-180;
+  phaseLabel=(withinSet%30)<20?"WORK":"REST";
 }
-function advanceCore(){
-coreElapsed++;coreRemaining--;
-if(coreRemaining<=0){
-if(corePhase==="work"){corePhase="rest";coreRemaining=10;}
-else if(corePhase==="rest"){
-if(coreSet<3){corePhase="work";coreRemaining=20;}
-else{corePhase="done";}
+corePhase=phaseLabel==="RECOVERY BREAK"?"break":phaseLabel==="CORE COMPLETE!"?"done":phaseLabel.toLowerCase();
+coreSet=coreElapsed<60?1:coreElapsed<150?2:coreElapsed<240?3:4;
+const selected=data.coreChoices?.[coreSet]||"";
+document.getElementById("coreLabel").textContent=phaseLabel;
+document.getElementById("coreSetLabel").textContent=coreSet<=3?"Set "+coreSet+" of 3 · "+selected:"All 3 sets finished";
 }
-else if(corePhase==="break"){coreSet++;corePhase="work";coreRemaining=20;}
-}
-if(coreElapsed===60||coreElapsed===150){corePhase="break";coreRemaining=30;}
-if(coreElapsed>=240||corePhase==="done"){
-coreElapsed=240;corePhase="done";coreRunning=false;
-clearInterval(coreInterval);coreInterval=null;
-document.getElementById("coreLabel").textContent="CORE COMPLETE!";
-document.getElementById("coreSetLabel").textContent="All 3 sets finished";
-document.getElementById("coreClock").textContent="00:00";
-document.getElementById("coreStartButton").textContent="Start again";
-return;
-}
+function tickCore(){
+const now=Date.now();
+coreElapsed=Math.min(240,corePausedElapsed+Math.floor((now-coreStartedAt)/1000));
 updateCoreDisplay();
+if(coreElapsed>=240){
+  clearInterval(coreInterval);coreInterval=null;coreRunning=false;
+  corePausedElapsed=240;
+  document.getElementById("coreStartButton").textContent="Start again";
+}
 }
 function startCore(){
-if(corePhase==="done")resetCore();
 if(coreRunning)return;
+if(corePausedElapsed>=240){resetCore();}
 coreRunning=true;
-document.getElementById("coreStartButton").textContent="Resume";
-coreInterval=setInterval(advanceCore,1000);
+coreStartedAt=Date.now();
+document.getElementById("coreStartButton").textContent="Pause";
+coreInterval=setInterval(tickCore,200);
 }
 function pauseCore(){
 if(!coreRunning)return;
+tickCore();
+if(!coreRunning)return;
+corePausedElapsed=coreElapsed;
 clearInterval(coreInterval);coreInterval=null;coreRunning=false;
 document.getElementById("coreLabel").textContent="PAUSED · "+(corePhase==="break"?"RECOVERY BREAK":corePhase.toUpperCase());
 document.getElementById("coreStartButton").textContent="Resume";
@@ -460,6 +514,7 @@ document.getElementById("coreStartButton").textContent="Resume";
 function resetCore(){
 clearInterval(coreInterval);coreInterval=null;coreRunning=false;
 coreSet=1;corePhase="work";coreRemaining=20;coreElapsed=0;
+corePausedElapsed=0;coreStartedAt=null;
 document.getElementById("coreStartButton").textContent="Start core";
 updateCoreDisplay();
 document.getElementById("coreLabel").textContent="READY WHEN YOU ARE";
@@ -491,7 +546,7 @@ getWorkoutItems(day).forEach((item,i)=>{for(let s=0;s<item[1];s++)delete data.do
 save();render();
 }
 
-render();updateDashboard();updateAuthUI();
+render();updateDashboard();renderCoreChoices();updateAuthUI();
 (async()=>{
 const {data:sessionData}=await supabaseClient.auth.getSession();
 if(sessionData.session?.user)await handleSignedIn(sessionData.session.user);
